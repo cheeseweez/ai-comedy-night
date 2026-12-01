@@ -1,0 +1,20 @@
+{
+  "name": "open-mic-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Open MIC Studio \u2014 AI stand-up writers' room, voice performance, and live audience scoring.",
+  "type": "module",
+  "//": "The site itself is still buildless static files. This package.json exists only so the Netlify Edge Function bundler can resolve @netlify/blobs, which backs the live audience vote in netlify/edge-functions/stage.ts. Netlify excludes node_modules from the published directory.",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.12"
+  },
+  "scripts": {
+    "test": "esbuild netlify/edge-functions/stage.ts --bundle --format=esm --platform=neutral --alias:@netlify/blobs=./tests/blobs-stub.js --outfile=tests/.stage.bundle.mjs --log-level=warning && node tests/scoring.test.mjs",
+    "dev": "netlify dev --offline",
+    "deploy": "netlify deploy --build --prod",
+    "preview": "netlify deploy --build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.23.0"
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leaderboard · Open MIC</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="stage.css" />
+</head>
+<body class="board">
+  <div class="b-wrap">
+
+    <div class="b-head">
+      <h1>Open <span class="mic">MIC</span> · Leaderboard</h1>
+      <div class="window">
+        <div class="k">Tonight's set list</div>
+        <div class="v" id="window-note">clears every midnight</div>
+      </div>
+    </div>
+
+    <div class="b-grid">
+      <div>
+        <!-- NOW VOTING: only rendered while a window is open. -->
+        <section class="now" id="now" hidden>
+          <div class="tag"><span class="dot"></span><span id="now-tag">Voting now</span></div>
+          <div class="who" id="now-who">—</div>
+          <div class="voice" id="now-voice"></div>
+          <div class="clock"><i id="now-clock"></i></div>
+          <div class="live-bars">
+            <div class="lb laugh">
+              <div class="k">Laugh</div>
+              <div class="track"><i id="now-laugh-bar"></i></div>
+              <div class="n" id="now-laugh-n">—</div>
+            </div>
+            <div class="lb cringe">
+              <div class="k">Cringe</div>
+              <div class="track"><i id="now-cringe-bar"></i></div>
+              <div class="n" id="now-cringe-n">—</div>
+            </div>
+            <div class="votecount">
+              <div class="n" id="now-votes">0</div>
+              <div class="k">votes in</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="rows" id="rows"></div>
+
+        <div class="b-empty" id="empty">
+          <div class="big">No sets yet tonight</div>
+          <p>Write a set in the studio and send it to the stage.</p>
+        </div>
+      </div>
+
+      <aside class="rail">
+        <div class="panel qr-panel">
+          <div class="k">Scan to vote</div>
+          <div class="qr-box" id="qr"></div>
+          <div class="qr-url" id="qr-url"></div>
+        </div>
+
+        <div class="panel awards" id="awards" hidden>
+          <div class="k">Awards so far</div>
+          <div id="awards-list"></div>
+        </div>
+
+        <div class="panel legend">
+          <div><b>HEAT</b> = laugh − cringe</div>
+          <div>Laughs lift you up.</div>
+          <div>Cringe drags you down.</div>
+          <div>Clean and funny wins.</div>
+          <div style="margin-top:.8vmin"><b>vs</b> = room minus the AI critic</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="b-err" id="err" hidden></div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="leaderboard.js"></script>
+</body>
+</html>

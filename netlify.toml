@@ -1,0 +1,15 @@
+# Open MIC Studio — Netlify config
+# Static site at the repo root; Edge Functions auto-discovered in netlify/edge-functions.
+# Set env vars in the Netlify UI (never commit them): ANTHROPIC_API_KEY, ELEVENLABS_API_KEY,
+# EVENT_PASSWORD, and optionally ELEVENLABS_MODEL.
+
+[build]
+  publish = "."
+
+[functions]
+  # no regular functions in the MVP; both endpoints are Edge Functions
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"

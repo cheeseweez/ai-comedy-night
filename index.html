@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open MIC Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Event password gate -->
+  <div class="gate" id="gate">
+    <div class="box">
+      <h3>Event password</h3>
+      <p class="hint">Enter tonight's password to write a set.</p>
+      <input type="password" id="gate-input" placeholder="password" autocomplete="off" />
+      <p class="gate-err" id="gate-err" hidden></p>
+      <div class="actions"><button class="primary" id="gate-go">Enter</button></div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">You write the jokes · The robot takes the blame</div>
+      <h1>Open <span class="mic">MIC</span> Studio</h1>
+      <nav class="steps">
+        <button data-step="intake" aria-current="true">1 · Write</button>
+        <button data-step="result">2 · Perform</button>
+      </nav>
+      <div class="hist-trigger">
+        <button class="ghost" id="history-open">History</button>
+        <a class="ghost linkbtn" id="board-link" href="leaderboard.html" target="_blank" rel="noopener">Leaderboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- STEP 1: INTAKE -->
+    <section class="step active" id="step-intake">
+      <h2>Write your set</h2>
+      <p class="lead">Answer these, pick a voice, and we write a 20-second stand-up set for an AI comic to perform.</p>
+
+      <div class="card">
+        <div class="row two">
+          <div>
+            <label class="lab" for="name">Comedian name</label>
+            <input type="text" id="name" placeholder="e.g. GLADYS-9" />
+          </div>
+          <div>
+            <label class="lab" for="voice-select">Voice</label>
+            <select id="voice-select"></select>
+            <div class="voice-preview-row">
+              <button type="button" class="ghost" id="voice-preview">▶ Hear this voice</button>
+              <span class="msg" id="preview-msg" hidden></span>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <label class="lab" for="deal">Their one deal (character)</label>
+          <input type="text" id="deal" placeholder="e.g. calm, has quietly judged everyone" />
+        </div>
+        <div class="row">
+          <label class="lab" for="topic">Topic</label>
+          <p class="hint">One thing that recently annoyed, confused, or got to you.</p>
+          <textarea id="topic" placeholder="e.g. I had to clean a fish tank at an art gallery."></textarea>
+        </div>
+        <div class="row">
+          <label class="lab" for="take">Your take</label>
+          <p class="hint">Finish: the funny thing about it is...</p>
+          <textarea id="take" placeholder="the more I clean it, the dirtier it gets, and that is the art."></textarea>
+        </div>
+        <div class="row">
+          <label class="lab">Making fun of</label>
+          <div class="pills" id="targets">
+            <label class="pill"><input type="checkbox" value="myself" /><span>Myself</span></label>
+            <label class="pill"><input type="checkbox" value="a group" /><span>A group</span></label>
+            <label class="pill"><input type="checkbox" value="a system" /><span>A system</span></label>
+            <label class="pill"><input type="checkbox" value="a trend" /><span>A trend</span></label>
+            <label class="pill"><input type="checkbox" value="the AI itself" /><span>The AI itself</span></label>
+          </div>
+        </div>
+        <div class="row">
+          <label class="lab">Three specifics</label>
+          <p class="hint">Exact names, brands, numbers, places.</p>
+          <div class="three">
+            <input type="text" id="spec1" placeholder="e.g. Windex" />
+            <input type="text" id="spec2" placeholder="e.g. 1,000" />
+            <input type="text" id="spec3" placeholder="e.g. a public bathroom" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <label class="lab">Lean into being an AI?</label>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="ai" value="yes" /><span>Yes</span></label>
+            <label class="pill"><input type="radio" name="ai" value="no" /><span>No</span></label>
+          </div>
+        </div>
+        <div class="row">
+          <label class="lab" for="detail">One true, slightly embarrassing detail</label>
+          <textarea id="detail" placeholder="e.g. I spat in it."></textarea>
+        </div>
+        <div class="row">
+          <label class="lab" for="offlimits">Off-limits</label>
+          <input type="text" id="offlimits" placeholder="anything to avoid" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="generate">Write the set</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: RESULT -->
+    <section class="step" id="step-result">
+      <h2>Your set</h2>
+      <p id="progress" class="msg" hidden></p>
+      <div class="card">
+        <textarea id="set-output" placeholder="Your set will appear here."></textarea>
+        <p class="hint">Edit freely. Type <b>[laugh]</b> anywhere to drop a 2-second crowd laugh, or <b>[pause .5s]</b> for a beat.</p>
+      </div>
+      <div class="actions">
+        <!-- Revealed only once the loop has finalized a draft: see setPerformReady in app.js -->
+        <button class="primary" id="perform" hidden>Play</button>
+        <button class="ghost" id="download-audio" disabled>Download audio</button>
+        <button class="ghost" id="record-video" disabled>Download video</button>
+        <button class="ghost" id="download-script" hidden>Download script</button>
+        <button class="ghost" id="startover">Start over</button>
+        <span class="msg" id="perform-msg" hidden></span>
+      </div>
+      <audio id="player" controls hidden></audio>
+
+      <!-- The AI comic's face: audio-reactive, emotive. Fullscreen for the stage. -->
+      <div class="viz-wrap" id="viz-wrap" hidden>
+        <canvas id="viz"></canvas>
+        <div class="viz-hint">Its face follows the voice</div>
+        <button class="viz-full" id="viz-full" title="Full screen">⛶ Full screen</button>
+      </div>
+
+      <!-- HOST CONTROLS: put this set in front of the room and open the vote.
+           Hidden until a draft is final (see setPerformReady in app.js). -->
+      <div class="card stage-card" id="stage-card" hidden>
+        <div class="stage-head">
+          <h3>Send it to the room</h3>
+          <span class="stage-state" id="stage-state">Not on the board yet</span>
+        </div>
+        <p class="hint">
+          Send to Stage publishes your set to tonight's list. The host plays it from the stage
+          and opens a 2-minute window for the room to score it on <b>Laugh</b> and <b>Cringe</b> from their phones.
+        </p>
+        <div class="actions">
+          <button class="primary" id="stage-send">Send to stage</button>
+        </div>
+        <p class="msg" id="stage-msg" hidden></p>
+      </div>
+
+      <pre id="scorecard" hidden></pre>
+    </section>
+
+  </main>
+
+  <!-- Local history (this browser) -->
+  <div class="history" id="history" hidden>
+    <div class="history-box">
+      <div class="history-head">
+        <h3>Past sets · this browser</h3>
+        <button class="ghost" id="history-close">Close</button>
+      </div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="face-viz.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

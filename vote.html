@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#100e0b" />
+  <title>Vote · Open MIC</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="stage.css" />
+  <style>
+    .v-feedback {
+      width: 100%; box-sizing: border-box; margin-top: .6rem;
+      background: rgba(255,255,255,.05); color: #f4f1ea;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 12px;
+      padding: .7rem .8rem; font: inherit; font-size: 1rem; line-height: 1.4;
+      resize: none; min-height: 4.5em;
+    }
+    .v-feedback:focus { outline: none; border-color: rgba(240,200,80,.7); }
+    .v-feedback::placeholder { color: rgba(244,241,234,.4); }
+    .v-count { text-align: right; font-size: .8rem; opacity: .5; margin-top: .25rem; }
+  </style>
+</head>
+<body class="vote">
+
+  <header class="v-head">
+    <div class="brand">Open MIC · Audience</div>
+  </header>
+
+  <!-- Between sets, or after the window closes. -->
+  <div class="v-idle" id="idle">
+    <div class="big" id="idle-big">Waiting for the next comic</div>
+    <p class="sub" id="idle-sub">Keep this page open. Voting opens the second a set ends.</p>
+  </div>
+
+  <!-- The live ballot. -->
+  <main class="v-body" id="ballot" hidden>
+    <div class="v-who">
+      <div class="label">Now rate</div>
+      <div class="name" id="who">—</div>
+      <div class="voice" id="voice"></div>
+    </div>
+
+    <div class="v-clock" id="clock"><i id="clock-fill"></i></div>
+
+    <div class="meter" data-cat="laugh">
+      <div class="m-top">
+        <div class="m-name">Laugh</div>
+        <div class="m-hint">Did you actually laugh out loud?</div>
+      </div>
+      <div class="scale" id="scale-laugh" role="group" aria-label="Laugh rating, 1 to 5"></div>
+    </div>
+
+    <div class="meter" data-cat="cringe">
+      <div class="m-top">
+        <div class="m-name">Cringe</div>
+        <div class="m-hint">Did it make you squirm?</div>
+      </div>
+      <div class="scale" id="scale-cringe" role="group" aria-label="Cringe rating, 1 to 5"></div>
+    </div>
+
+    <div class="meter" data-cat="feedback">
+      <div class="m-top">
+        <div class="m-name">Feedback for the comic</div>
+        <div class="m-hint">Optional. What landed, what didn't, how to make it funnier?</div>
+      </div>
+      <textarea id="feedback" class="v-feedback" maxlength="250" rows="3"
+        placeholder="e.g. The traffic-light bit killed. The closer just restated the opener — give it a new turn."></textarea>
+      <div class="v-count"><span id="fb-count">0</span>/250</div>
+    </div>
+  </main>
+
+  <footer class="v-foot" id="foot" hidden>
+    <button class="v-send" id="send" disabled>Pick both to vote</button>
+    <p class="v-note" id="note"></p>
+  </footer>
+
+  <script src="vote.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+.netlify/
+.env
+tests/.stage.bundle.mjs
+.DS_Store
+.env.*
+!.env.example

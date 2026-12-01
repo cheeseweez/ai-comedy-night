@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open MIC · Stage List</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .stage-list { margin: 8px 0 60px; }
+    .stage-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      flex-wrap: wrap;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 14px 16px; margin: 0 0 10px;
+    }
+    .si-feedback { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; font-size: 14px; color: var(--faint); }
+    .fb-line { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; }
+    .fb-score { font-family: var(--font-mono); font-size: 12px; color: var(--gold); flex-shrink: 0; }
+    .fb-text { color: var(--ink, #f4f1ea); }
+    .stage-item.playing { border-color: var(--gold); }
+    .si-meta { min-width: 0; }
+    .si-name { font-family: var(--font-display); font-weight: 800; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .si-sub { font-family: var(--font-mono); font-size: 12px; color: var(--faint); margin-top: 3px; }
+    .si-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .si-actions button { white-space: nowrap; }
+    .now-playing { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0 10px; }
+    #stage-player { width: 100%; margin-top: 8px; }
+    .export-row { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; }
+
+    /* The performing comic's face (face-viz.js), same as the studio's Perform step. */
+    .now-playing .viz-wrap { margin: 0 0 10px; max-height: 52vh; }
+  </style>
+</head>
+<body>
+  <!-- Host password gate -->
+  <div class="gate" id="gate">
+    <div class="box">
+      <h3>Host password</h3>
+      <p class="hint">Enter the event password to run the stage.</p>
+      <input type="password" id="gate-input" placeholder="password" autocomplete="off" />
+      <p class="gate-err" id="gate-err" hidden></p>
+      <div class="actions"><button class="primary" id="gate-go">Enter</button></div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Host · Stage list</div>
+      <h1>Open <span class="mic">MIC</span></h1>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="lead">
+      Every set published today, newest first. Press <b>Play</b> to perform one; when the audio
+      ends, voting opens for 2 minutes. Put the
+      <a href="leaderboard.html" id="board-link" target="_blank" rel="noopener">leaderboard</a>
+      on the projector so the room can scan the QR.
+    </p>
+
+    <div class="export-row">
+      <a class="hint" id="archive-link" href="archive.html">Review past shows →</a>
+    </div>
+
+    <div class="now-playing">
+      <div class="viz-wrap" id="viz-wrap" hidden>
+        <canvas id="viz"></canvas>
+        <div class="viz-hint" id="viz-name"></div>
+        <button class="viz-full" id="viz-full" title="Full screen">⛶ Full screen</button>
+      </div>
+      <audio id="stage-player" controls></audio>
+      <p class="msg" id="stage-msg" hidden></p>
+    </div>
+
+    <div id="stage-list" class="stage-list"></div>
+  </main>
+
+  <script src="face-viz.js"></script>
+  <script src="stage-list.js"></script>
+</body>
+</html>
